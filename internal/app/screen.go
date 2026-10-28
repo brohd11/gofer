@@ -14,8 +14,9 @@ import (
 // The screen's own keys, intercepted only when nothing is capturing. densityKey is alt+r
 // because alt+d/f move by words in the editors.
 var (
-	hiddenKey  = key.NewBinding(key.WithKeys("."), key.WithHelp(".", "show or hide dot files"))
-	densityKey = key.NewBinding(key.WithKeys("alt+r"), key.WithHelp("alt+r", "row density"))
+	hiddenKey   = key.NewBinding(key.WithKeys("."), key.WithHelp(".", "show or hide dot files"))
+	densityKey  = key.NewBinding(key.WithKeys("alt+r"), key.WithHelp("alt+r", "row density"))
+	copyPathKey = key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "copy this row's absolute path to clipboard"))
 	// d and x are bare letters for the most-used keys. The arrows are the lists' only
 	// pagination keys. x is also core.Keys.NextTab, which the router ignores with one tab;
 	// adding a second tab would take it back.
@@ -105,6 +106,11 @@ func (s *browseScreen) Update(sh *core.Shared, msg tea.Msg) (core.Screen, core.A
 			return s, s.toggleHidden(sh)
 		case core.MatchKey(k, descendKey):
 			return s, s.descend(sh)
+		case core.MatchKey(k, copyPathKey):
+			if e, ok := s.panel.Selected(); ok {
+				return s, copyPath(e.Path)
+			}
+			return s, core.Action{}
 		case core.MatchKey(k, helpKey):
 			return s, core.Push(s.helpScreen())
 		}

@@ -33,7 +33,7 @@ func fileMenuItems(e components.FileEntry) []components.MenuItem {
 		Pick: func(*core.Shared) core.Action {
 			return core.Seq(core.Pop(), sysopen.Path(e.Path, false))
 		},
-	})
+	}, copyPathMenuItem(e))
 }
 
 // pickDir is the panel's OnOpenDir: enter on a folder raises its menu (d walks in). The ".."
@@ -70,7 +70,7 @@ func (s *browseScreen) dirMenuItems(e components.FileEntry) []components.MenuIte
 		Pick: func(*core.Shared) core.Action {
 			return core.Seq(core.Pop(), sysopen.TerminalInlineFor("gofer", e.Path))
 		},
-	}}
+	}, copyPathMenuItem(e)}
 }
 
 // openInEditor hands the terminal to the editor on e and takes it back when it exits.

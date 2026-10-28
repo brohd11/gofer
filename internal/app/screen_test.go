@@ -177,11 +177,11 @@ func TestFileMenuItems(t *testing.T) {
 		path string
 		want []string
 	}{
-		{"notes.txt", text, []string{"Open in text editor", "Open in default app"}},
-		{"image.png", binary, []string{"Open in default app"}},
+		{"notes.txt", text, []string{"Open in text editor", "Open in default app", "Copy path"}},
+		{"image.png", binary, []string{"Open in default app", "Copy path"}},
 		// A path that cannot be read is not text, so it gets the shorter menu rather than a
 		// row that would launch an editor on nothing.
-		{"gone.txt", filepath.Join(dir, "gone.txt"), []string{"Open in default app"}},
+		{"gone.txt", filepath.Join(dir, "gone.txt"), []string{"Open in default app", "Copy path"}},
 	}
 	for _, tc := range cases {
 		items := fileMenuItems(components.FileEntry{Name: tc.name, Path: tc.path, Dir: dir})
@@ -379,7 +379,7 @@ func TestDirMenuItems(t *testing.T) {
 			t.Fatalf("row %q must be pickable", it.Label)
 		}
 	}
-	want := []string{"Open folder", "Open in file manager", "Terminal here"}
+	want := []string{"Open folder", "Open in file manager", "Terminal here", "Copy path"}
 	if !reflect.DeepEqual(labels, want) {
 		t.Errorf("folder menu = %v, want %v", labels, want)
 	}

@@ -40,6 +40,7 @@ typed flag wins over the variable.
 | `d` / left click | into the folder under the cursor |
 | `x` | up a folder (the `..` row does the same) |
 | `enter` / right click | the menu on this row, folder or file |
+| `c` | copy this row's absolute path to clipboard |
 | `/` | filter the current folder |
 | `.` | show or hide dot files (`-a` shows them for one run) |
 | `alt+r` | switch row density — one line per entry, or name plus size |
@@ -61,6 +62,10 @@ The menu `enter` opens on a file offers `Open in default app`, and — on a file
 read as text — `Open in text editor` above it. The editor is `$EDITOR`, then `$VISUAL`, then
 `vi`; it borrows this terminal rather than opening a window, so closing it puts you back on
 the same folder and the same row.
+
+Both file and folder menus also offer `Copy path` (shortcut `c`). Copying uses the full
+absolute path as plain text, without shell quoting or a trailing newline. On `..`, `c`
+copies the parent directory's path. Symlinks keep their listed path.
 
 The mouse follows the same split as the keys: left click opens a row — a folder by walking
 into it, a file by its menu — and right click is the menu on any row. Right-clicking again

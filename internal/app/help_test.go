@@ -44,6 +44,7 @@ func TestHelpPageIsTheCompleteReference(t *testing.T) {
 	help := s.helpText()
 	for _, want := range []string{
 		"d", "x", "enter", "esc", "/", // navigation
+		"c", "copy this row's absolute path to clipboard",
 		"dot files", ".", // the key that moved off the bar
 		"alt+r", "row density",
 		"t", "terminal", "ctrl+t", "file manager",
@@ -63,7 +64,7 @@ func TestHelpPageIsTheCompleteReference(t *testing.T) {
 	if !strings.Contains(bar, "?") {
 		t.Fatalf("the bar should point at the page:\n%s", bar)
 	}
-	for _, gone := range []string{"dot files", "row density", "actions"} {
+	for _, gone := range []string{"dot files", "row density", "actions", "copy"} {
 		if strings.Contains(bar, gone) {
 			t.Fatalf("%q belongs on the page, not the bar:\n%s", gone, bar)
 		}

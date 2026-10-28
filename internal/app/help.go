@@ -51,6 +51,7 @@ func (s *browseScreen) helpText() string {
 		descendKey,
 		core.Hint("up a folder (the \"..\" row does the same)", s.panel.UpKey()),
 		core.Hint("the menu on this row, folder or file", core.Keys.Select),
+		copyPathKey,
 		core.Hint("close a menu or this page", core.Keys.Back),
 		core.Hint("filter this folder", s.panel.List().KeyMap.Filter),
 		core.Hint("top/bottom", core.Keys.Top, core.Keys.Bottom),
